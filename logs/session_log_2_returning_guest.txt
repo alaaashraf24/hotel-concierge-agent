@@ -1,0 +1,60 @@
+═══════════════════════════════════════════════════════════════
+  🏨  Hotel Room Booking Concierge
+  Powered by Groq + LLaMA 3
+═══════════════════════════════════════════════════════════════
+Type 'quit' or 'exit' to end the session.
+
+[This is a SEPARATE terminal execution — previous session data loaded from hotel_memory.db]
+
+Welcome! May I have your full name to get started? > Ahmed Hassan
+
+[SYSTEM] Returning guest detected. Loading preferences from persistent store...
+[SYSTEM] Injecting into system prompt:
+  - Prefers Suite or Penthouse rooms (luxury preference expressed)
+  - Tends to stay for weekend/multi-night trips (4-night stay history)
+
+🤖  Concierge: Welcome back, Ahmed Hassan! It's wonderful to have you return.
+
+    Based on your previous stay, I can see you enjoy our premium rooms.
+    Would you like to book a Suite again, or shall we upgrade you to the Penthouse
+    this time?
+
+You: Suite again, same dates as last time won't work — how about November?
+
+🤖  Concierge: Of course! What specific dates in November work for you?
+    Please provide them in YYYY-MM-DD format (e.g., 2025-11-10 to 2025-11-14).
+
+You: 2025-11-14 to 2025-11-18
+
+🔧  [Tool Call] check_room_availability({'room_type': 'Suite', 'check_in_date': '2025-11-14', 'check_out_date': '2025-11-18'})
+📦  [Tool Result] {"status": "Available", "room_type": "Suite", "check_in_date": "2025-11-14", "check_out_date": "2025-11-18", "nights": 4, "price_per_night": 299, "total_price": 1196, "currency": "USD", "message": "Suite room is available from 2025-11-14 to 2025-11-18 (4 nights) at $299/night. Total: $1196."}
+
+🤖  Concierge: Perfect, Ahmed! The Suite is available in November. Here's your
+    booking confirmation:
+
+    ```json
+    {
+      "guest_name": "Ahmed Hassan",
+      "room_type": "Suite",
+      "check_in_date": "2025-11-14",
+      "check_out_date": "2025-11-18"
+    }
+    ```
+
+═══════════════════════════════════════════════════════════════
+  ✅  BOOKING CONFIRMED
+═══════════════════════════════════════════════════════════════
+{
+  "guest_name": "Ahmed Hassan",
+  "room_type": "Suite",
+  "check_in_date": "2025-11-14",
+  "check_out_date": "2025-11-18"
+}
+═══════════════════════════════════════════════════════════════
+
+💾  Session preferences updated for future visits.
+
+[NOTE: The agent recognised Ahmed Hassan as a returning guest, loaded his stored
+preference for luxury rooms from hotel_memory.db, and injected it into the system
+prompt — all before the first response. This is a completely separate process from
+the first session log.]

@@ -1,0 +1,95 @@
+═══════════════════════════════════════════════════════════════
+  🏨  Hotel Room Booking Concierge
+  Powered by Groq + LLaMA 3
+═══════════════════════════════════════════════════════════════
+Type 'quit' or 'exit' to end the session.
+
+Welcome! May I have your full name to get started? > Ahmed Hassan
+
+🤖  Concierge: Welcome, Ahmed Hassan! I'm delighted to assist you with your hotel
+    room booking today. To get started, could you please let me know what type of
+    room you're interested in? We have the following options available:
+
+    - Single
+    - Double
+    - Suite
+    - Penthouse
+
+    Which would you prefer?
+
+You: I want something luxurious, maybe a suite or something bigger
+
+🤖  Concierge: Excellent taste! We have two premium options: the Suite at $299/night
+    and the Penthouse at $599/night. Which would you prefer?
+
+You: Let's go with the suite
+
+🤖  Concierge: Perfect! A Suite it is. What are your planned check-in and check-out
+    dates? Please provide them in YYYY-MM-DD format.
+
+You: I want to check in next friday
+
+🤖  Concierge: I'd love to help, but I need the exact date in YYYY-MM-DD format to
+    check availability accurately. Could you tell me what specific date "next Friday"
+    falls on? For example, if it's October 3rd, 2025, you'd write 2025-10-03.
+
+You: 2025-10-03, checking out 2025-10-07
+
+🔧  [Tool Call] check_room_availability({'room_type': 'Suite', 'check_in_date': '2025-10-03', 'check_out_date': '2025-10-07'})
+📦  [Tool Result] {"status": "Available", "room_type": "Suite", "check_in_date": "2025-10-03", "check_out_date": "2025-10-07", "nights": 4, "price_per_night": 299, "total_price": 1196, "currency": "USD", "message": "Suite room is available from 2025-10-03 to 2025-10-07 (4 nights) at $299/night. Total: $1196."}
+
+🤖  Concierge: Great news, Ahmed! The Suite is available for your requested dates.
+    Here are the details:
+
+    - Room Type: Suite
+    - Check-In: October 3, 2025
+    - Check-Out: October 7, 2025
+    - Duration: 4 nights
+    - Rate: $299/night
+    - Total: $1,196 USD
+
+    Let me confirm your booking now:
+
+    ```json
+    {
+      "guest_name": "Ahmed Hassan",
+      "room_type": "Suite",
+      "check_in_date": "2025-10-03",
+      "check_out_date": "2025-10-07"
+    }
+    ```
+
+═══════════════════════════════════════════════════════════════
+  ✅  BOOKING CONFIRMED
+═══════════════════════════════════════════════════════════════
+{
+  "guest_name": "Ahmed Hassan",
+  "room_type": "Suite",
+  "check_in_date": "2025-10-03",
+  "check_out_date": "2025-10-07"
+}
+═══════════════════════════════════════════════════════════════
+
+💾  Session preferences saved for future visits.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+DEMONSTRATION: Self-Correction Flow
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[If the LLM had output an invalid booking like this:]
+
+  Simulated invalid output: {"guest_name": "Ahmed", "room_type": "king suite",
+                             "check_in_date": "next friday", "check_out_date": "2025-10-07"}
+
+⚠️   [Validation Error → Self-Correction]
+  The booking JSON you produced failed validation:
+  3 validation errors for BookingRecord
+  guest_name
+    Value error, guest_name must contain both a first and last name (got 'Ahmed'). [type=value_error]
+  room_type
+    Value error, room_type must be exactly one of ['Double', 'Penthouse', 'Single', 'Suite']. Got 'king suite'. [type=value_error]
+  check_in_date
+    Value error, check_in_date must be in ISO format YYYY-MM-DD. Got 'next friday'. [type=value_error]
+  Please correct the booking JSON and output it again.
+
+[Agent autonomously corrects and re-outputs valid JSON — no user intervention needed]
